@@ -1,239 +1,254 @@
+<p align="center">
+  <img src="stiss_logo1.jpg" alt="STISS - Sava Tourism Intelligence & Statistics System" width="400"/>
+</p>
+
+---
+
 # SavaHub Database – Installation & Management Guide
+
+**This database was developed within the framework of the project:**
+
+> **Design of a Master Plan for Sustainable Tourism Development in the Sava River Basin**  
+> Reference number: **HR-ISRBC-343723-CS-QCBS**  
+> Programme: Sava and Drina River Corridors Integrated Development Program (SDIP) – Phase 1, Part 4 – Regional Cooperation  
+> Client: International Sava River Basin Commission (ISRBC)
+
+---
 
 ## Overview
 
-SavaHub je PostgreSQL/PostGIS baza podataka za turizam i infrastrukturu rijeke Save.
+SavaHub is a PostgreSQL/PostGIS database for tourism and infrastructure of the Sava River.
 
-**Verzija:** 1.0  
+**Version:** 1.0  
 **PostgreSQL:** 14+  
 **PostGIS:** 3.0+  
-**Datum:** Siječanj 2025
+**Date:** January 2025
 
 ---
 
-## Sadržaj
+## Contents
 
-1. [Preduvjeti](#preduvjeti)
-2. [Instalacija nove baze](#instalacija-nove-baze)
-3. [Pražnjenje i reset baze](#pražnjenje-i-reset-baze)
-4. [Struktura projekta](#struktura-projekta)
-5. [Verifikacija instalacije](#verifikacija-instalacije)
-6. [Održavanje](#održavanje)
-7. [Prošireni sadržaj i analitika](#prošireni-sadržaj-i-analitika)
-8. [Integracija s SAVA_TOURISM_DB](#integracija-s-sava_tourism_db)
-9. [Česte greške i rješenja](#česte-greške-i-rješenja)
+1. [Prerequisites](#prerequisites)
+2. [New Database Installation](#new-database-installation)
+3. [Database Reset and Clearing](#database-reset-and-clearing)
+4. [Project Structure](#project-structure)
+5. [Installation Verification](#installation-verification)
+6. [Maintenance](#maintenance)
+7. [Extended Content and Analytics](#extended-content-and-analytics)
+8. [Integration with SAVA_TOURISM_DB](#integration-with-sava_tourism_db)
+9. [Common Errors and Solutions](#common-errors-and-solutions)
 
 ---
 
-## Preduvjeti
+## Prerequisites
 
-### Softver
+### Software
 
-- **PostgreSQL 14+** instaliran i pokrenut
-- **PostGIS 3.0+** ekstenzija dostupna
-- **psql** klijent (dolazi s PostgreSQL instalacijom)
+- **PostgreSQL 14+** installed and running
+- **PostGIS 3.0+** extension available
+- **psql** client (included with PostgreSQL installation)
 
-### Provjera verzija
+### Version Check
 
 ```bash
 psql --version
-# Očekivano: psql (PostgreSQL) 14.x ili novije
+# Expected: psql (PostgreSQL) 14.x or newer
 
 psql -U postgres -c "SELECT PostGIS_Version();"
-# Očekivano: 3.x ili novije
+# Expected: 3.x or newer
 ```
 
-### Pristup bazi
+### Database Access
 
-Trebaš korisnika s pravima za:
-- Kreiranje baze (`CREATEDB`)
-- Kreiranje ekstenzija
-- Kreiranje shema, tablica, funkcija
+You need a user with privileges for:
+- Creating databases (`CREATEDB`)
+- Creating extensions
+- Creating schemas, tables, functions
 
-Preporuka: koristi `postgres` superuser za inicijalno postavljanje, zatim SavaHub specifične role za rad.
+Recommendation: use `postgres` superuser for initial setup, then SavaHub-specific roles for regular work.
 
 ---
 
-## Instalacija nove baze
+## New Database Installation
 
-### 1. Kreiraj PostgreSQL bazu i korisnika
+### 1. Create PostgreSQL Database and User
 
-Spoji se na PostgreSQL kao superuser:
+Connect to PostgreSQL as superuser:
 
 ```bash
 psql -U postgres
 ```
 
-U `psql` promptu:
+In the `psql` prompt:
 
 ```sql
--- Kreiraj bazu
+-- Create database
 CREATE DATABASE savahub
   WITH ENCODING 'UTF8'
        LC_COLLATE 'en_US.UTF-8'
        LC_CTYPE 'en_US.UTF-8'
        TEMPLATE template0;
 
--- Kreiraj administrativnog korisnika (opcionalno)
-CREATE USER savahub_admin WITH PASSWORD 'tvoja_lozinka_ovdje';
+-- Create administrative user (optional)
+CREATE USER savahub_admin WITH PASSWORD 'your_password_here';
 ALTER USER savahub_admin WITH SUPERUSER;
 
--- Daj privilegije
+-- Grant privileges
 GRANT ALL PRIVILEGES ON DATABASE savahub TO savahub_admin;
 
--- Izađi
+-- Exit
 \q
 ```
 
-### 2. Instaliraj shemu (DDL)
+### 2. Install Schema (DDL)
 
-Pokreni glavni DDL fajl koji kreira sve tablice, tipove, funkcije i view‑ove:
+Run the main DDL file which creates all tables, types, functions and views:
 
 ```bash
 psql -U postgres -d savahub -f savahub_schema.sql
 ```
 
-**Očekivani izlaz:**
+**Expected output:**
 - `BEGIN`
-- Mnoštvo `CREATE EXTENSION`, `CREATE SCHEMA`, `CREATE TYPE`, `CREATE TABLE`, `CREATE FUNCTION`, `CREATE VIEW`
+- Multiple `CREATE EXTENSION`, `CREATE SCHEMA`, `CREATE TYPE`, `CREATE TABLE`, `CREATE FUNCTION`, `CREATE VIEW`
 - `COMMIT`
 
-**Ako vidiš greške** tipa `ERROR: type ... already exists`, to znači da baza nije bila prazna. Provjeri da li je ovo fresh instalacija ili trebaš reset (vidi niže).
+**If you see errors** such as `ERROR: type ... already exists`, this means the database was not empty. Check whether this is a fresh installation or you need a reset (see below).
 
-### 3. Primijeni patch‑ove
+### 3. Apply Patches
 
-#### Patch 1: Ispravke audit funkcije i dodatne tablice
+#### Patch 1: Audit Function Fixes and Additional Tables
 
 ```bash
 psql -U postgres -d savahub -f savahub_patch.sql
 ```
 
-**Što radi:**
-- Popravlja `audit.log_change()` funkciju (tip `client_ip`)
-- Dodaje tablice `tourism.attraction`, `tourism.event`
-- Dodaje view‑ove `tourism.v_monthly_nights`, `nautical.v_marina_overview`, `cycling.v_eurovelo_sava`, `cycling.v_daily_traffic`
+**What it does:**
+- Fixes `audit.log_change()` function (`client_ip` type)
+- Adds tables `tourism.attraction`, `tourism.event`
+- Adds views `tourism.v_monthly_nights`, `nautical.v_marina_overview`, `cycling.v_eurovelo_sava`, `cycling.v_daily_traffic`
 
-**Očekivani izlaz:**
+**Expected output:**
 - `BEGIN`
 - `DROP FUNCTION`, `CREATE FUNCTION`
-- `CREATE TABLE` za attraction/event
-- `CREATE VIEW` za nekoliko view‑ova
+- `CREATE TABLE` for attraction/event
+- `CREATE VIEW` for several views
 - `COMMIT`
 
-#### Patch 2: Dodatni seed i audit triggeri
+#### Patch 2: Additional Seed and Audit Triggers
 
 ```bash
 psql -U postgres -d savahub -f savahub_patch2.sql
 ```
 
-**Što radi:**
-- Dodaje primjer zapisa u `tourism.accommodation_stats`
-- Kreira audit trigger‑e za ključne tablice (`core.country`, `core.admin_unit`, `core.location`, `tourism.attraction`, `tourism.event`, `nautical.marina`, `cycling.route`)
+**What it does:**
+- Adds sample record to `tourism.accommodation_stats`
+- Creates audit triggers for key tables (`core.country`, `core.admin_unit`, `core.location`, `tourism.attraction`, `tourism.event`, `nautical.marina`, `cycling.route`)
 
-**Očekivani izlaz:**
+**Expected output:**
 - `BEGIN`
 - `INSERT 0 1` (accommodation_stats)
-- `DO` (kreiranje trigger‑a)
+- `DO` (trigger creation)
 - `COMMIT`
 
-### 4. Napuni bazu seed podacima
+### 4. Populate Database with Seed Data
 
 ```bash
 psql -U postgres -d savahub -f savahub_seed.sql
 ```
 
-**Što radi:**
-- Puni SBTCS klasifikaciju (domains, categories, subcategories, classes)
-- Dodaje 4 Sava zemlje (SI, HR, BA, RS)
-- Dodaje admin jedinice (po jednu po državi)
-- Dodaje primjer lokacije (Zagreb)
-- Dodaje primjer smještaja (Hotel SavaLux)
-- Dodaje primjer marine (Marina Zagreb)
-- Dodaje primjer biciklističke rute (EuroVelo 6 - Sava)
-- Kreira particije za 2025 (vessel_position, counter_reading)
+**What it does:**
+- Populates SBTCS classification (domains, categories, subcategories, classes)
+- Adds 4 Sava countries (SI, HR, BA, RS)
+- Adds admin units (one per country)
+- Adds sample location (Zagreb)
+- Adds sample accommodation (Hotel SavaLux)
+- Adds sample marina (Marina Zagreb)
+- Adds sample cycling route (EuroVelo 6 - Sava)
+- Creates partitions for 2025 (vessel_position, counter_reading)
 
-**Očekivani izlaz:**
+**Expected output:**
 - `BEGIN`
-- Niz `INSERT 0 X` (gdje je X broj redaka)
-- Nekoliko `NOTICE: relation ... already exists, skipping` (particije)
-- `SELECT` rezultati na kraju (demo queryi)
+- Series of `INSERT 0 X` (where X is the number of rows)
+- Several `NOTICE: relation ... already exists, skipping` (partitions)
+- `SELECT` results at the end (demo queries)
 - `COMMIT`
 
-**VAŽNO:** Ako vidiš `ROLLBACK` umjesto `COMMIT`, nešto je pošlo po zlu – provjeri prethodne korake ili vidi [Česte greške](#česte-greške-i-rješenja).
+**IMPORTANT:** If you see `ROLLBACK` instead of `COMMIT`, something went wrong – check previous steps or see [Common Errors](#common-errors-and-solutions).
 
-### 5. Verifikacija
+### 5. Verification
 
-Spoji se na bazu:
+Connect to the database:
 
 ```bash
 psql -U postgres -d savahub
 ```
 
-Provjeri broj redaka u ključnim tablicama:
+Check row counts in key tables:
 
 ```sql
-SELECT COUNT(*) FROM reference.sbtcs_class;       -- Očekivano: 4
-SELECT COUNT(*) FROM core.country;                -- Očekivano: 4
-SELECT COUNT(*) FROM core.admin_unit;             -- Očekivano: 8 (2 po državi)
-SELECT COUNT(*) FROM core.location;               -- Očekivano: 1
-SELECT COUNT(*) FROM tourism.accommodation;       -- Očekivano: 1
-SELECT COUNT(*) FROM tourism.accommodation_stats; -- Očekivano: 1
-SELECT COUNT(*) FROM tourism.attraction;          -- Očekivano: 1
-SELECT COUNT(*) FROM tourism.event;               -- Očekivano: 1
-SELECT COUNT(*) FROM nautical.marina;             -- Očekivano: 1
-SELECT COUNT(*) FROM cycling.route;               -- Očekivano: 1
+SELECT COUNT(*) FROM reference.sbtcs_class;       -- Expected: 4
+SELECT COUNT(*) FROM core.country;                -- Expected: 4
+SELECT COUNT(*) FROM core.admin_unit;             -- Expected: 8 (2 per country)
+SELECT COUNT(*) FROM core.location;               -- Expected: 1
+SELECT COUNT(*) FROM tourism.accommodation;       -- Expected: 1
+SELECT COUNT(*) FROM tourism.accommodation_stats; -- Expected: 1
+SELECT COUNT(*) FROM tourism.attraction;          -- Expected: 1
+SELECT COUNT(*) FROM tourism.event;               -- Expected: 1
+SELECT COUNT(*) FROM nautical.marina;             -- Expected: 1
+SELECT COUNT(*) FROM cycling.route;               -- Expected: 1
 ```
 
-Provjeri view‑ove:
+Check views:
 
 ```sql
 SELECT * FROM tourism.v_accommodation_by_country;
--- Treba pokazati 1 hotel u Hrvatskoj
+-- Should show 1 hotel in Croatia
 
 SELECT * FROM tourism.v_monthly_nights;
--- Treba pokazati statistiku za Hotel SavaLux, srpanj 2025
+-- Should show statistics for Hotel SavaLux, July 2025
 ```
 
-Ako sve gornje vraća očekivane brojke, **instalacija je uspješna**.
+If all the above returns expected values, **installation is successful**.
 
 ---
 
-## Pražnjenje i reset baze
+## Database Reset and Clearing
 
-### Opcija 1: Brzi reset (zadrži bazu, obriši samo SavaHub sheme)
+### Option 1: Quick Reset (keep database, delete only SavaHub schemas)
 
-Koristi ready‑made reset skriptu:
+Use the ready-made reset script:
 
 ```bash
 psql -U postgres -d savahub -f savahub_reset.sql
 ```
 
-**Što radi:**
-1. Droppa sve SavaHub sheme (`core`, `tourism`, `nautical`, `cycling`, `reference`, `audit`) zajedno sa svim objektima u njima
-2. Ponovno pokreće `savahub_schema.sql`
-3. Primjenjuje `savahub_patch.sql`
-4. Primjenjuje `savahub_patch2.sql`
-5. Pokreće `savahub_seed.sql`
+**What it does:**
+1. Drops all SavaHub schemas (`core`, `tourism`, `nautical`, `cycling`, `reference`, `audit`) along with all objects within them
+2. Re-runs `savahub_schema.sql`
+3. Applies `savahub_patch.sql`
+4. Applies `savahub_patch2.sql`
+5. Runs `savahub_seed.sql`
 
-**Trajanje:** ~10-30 sekundi ovisno o brzini diska.
+**Duration:** ~10-30 seconds depending on disc speed.
 
-**Rezultat:** Vraćena je baza u "fresh install" stanje s inicijalnim seed podacima.
+**Result:** Database restored to "fresh install" state with initial seed data.
 
-### Opcija 2: Potpuni reset (droppa i ponovno kreira bazu)
+### Option 2: Complete Reset (drop and recreate database)
 
-Ako želiš potpuno "clean slate":
+If you want a completely clean slate:
 
 ```bash
 psql -U postgres
 ```
 
-U `psql`:
+In `psql`:
 
 ```sql
--- OPREZ: briše SVE u bazi savahub
+-- CAUTION: deletes EVERYTHING in savahub database
 DROP DATABASE IF EXISTS savahub;
 
--- Ponovo kreiraj
+-- Recreate
 CREATE DATABASE savahub
   WITH ENCODING 'UTF8'
        LC_COLLATE 'en_US.UTF-8'
@@ -243,22 +258,22 @@ CREATE DATABASE savahub
 \q
 ```
 
-Zatim pokreni instalaciju od koraka 2 (gore).
+Then run installation from step 2 (above).
 
-### Opcija 3: Izbriši samo podatke (zadrži strukturu)
+### Option 3: Delete Data Only (keep structure)
 
-Ako želiš zadržati tablice i view‑ove, ali obrisati samo podatke:
+If you want to keep tables and views but delete only data:
 
 ```bash
 psql -U postgres -d savahub
 ```
 
-U `psql`:
+In `psql`:
 
 ```sql
 BEGIN;
 
--- Briši podatke iz tablica (obrnutim redoslijedom od seed‑a, zbog FK constraint‑a)
+-- Delete data from tables (reverse order from seed, due to FK constraints)
 TRUNCATE TABLE audit.change_log CASCADE;
 TRUNCATE TABLE audit.import_log CASCADE;
 
@@ -289,7 +304,7 @@ TRUNCATE TABLE reference.sbtcs_domain CASCADE;
 COMMIT;
 ```
 
-Zatim ponovo pokreni samo seed:
+Then re-run only seed:
 
 ```bash
 psql -U postgres -d savahub -f savahub_seed.sql
@@ -297,130 +312,106 @@ psql -U postgres -d savahub -f savahub_seed.sql
 
 ---
 
-## Prošireni sadržaj i analitika
+## Extended Content and Analytics
 
-Nakon osnovne instalacije možeš dodati proširene podatke i analitičke view-e.
+After basic installation, you can add extended data and analytical views.
 
-### Prošireni seed podaci
+### Extended Seed Data
 
-Dodaje više lokacija, hotela, marina, atrakcija i evenata:
+Adds more locations, hotels, marinas, attractions and events:
 
 ```bash
 psql -U postgres -d savahub -f savahub_extended_seed.sql
 ```
 
-**Što dodaje:**
-- 3 dodatne lokacije (Ljubljana, Sarajevo, Beograd)
-- 3 dodatna hotela (jedan po novoj lokaciji)
-- Statistike za Q2 2025
-- 2 dodatne marine (Ljubljana, Beograd)
-- 3 atrakcije (po jedna po novoj lokaciji)
-- 3 eventi (EkoSava, Sava Sports Cup, Sava Music Fest)
-- 2 dodatne biciklističke rute
+**What it adds:**
+- 3 additional locations (Ljubljana, Sarajevo, Belgrade)
+- 3 additional hotels (one per new location)
+- Statistics for Q2 2025
+- 2 additional marinas (Ljubljana, Belgrade)
+- 3 attractions (one per new location)
+- 3 events (EkoSava, Sava Sports Cup, Sava Music Fest)
+- 2 additional cycling routes
 
-### Analitički view-i
+### Analytical Views
 
-Dodaje napredne view-e za BI alate (Power BI, Tableau, Metabase):
+Adds advanced views for BI and reporting:
 
 ```bash
 psql -U postgres -d savahub -f savahub_analytics_views.sql
 ```
 
-**View-i po kategorijama:**
+**What it adds:**
+- `analytics.v_tourism_kpi` – key tourism indicators
+- `analytics.v_occupancy_trends` – occupancy trends
+- `analytics.v_seasonal_patterns` – seasonal patterns
+- `analytics.v_cross_border_comparison` – cross-country comparison
 
-**Tourism:**
-- `tourism.v_tourism_performance_monthly` - mjesečne performanse po državi
-- `tourism.v_accommodation_capacity_by_country` - kapaciteti po državama
-- `tourism.v_top_accommodations` - top 10 objekata po kapacitetu
-- `tourism.v_seasonal_trends` - sezonski trendovi
-- `tourism.v_attractions_summary` - sažetak atrakcija
-- `tourism.v_events_calendar` - kalendar evenata
+### Automatic Backup
 
-**Nautical:**
-- `nautical.v_marina_capacity_summary` - sažetak kapaciteta marina
-- `nautical.v_marinas_by_river_section` - marine po dionicama Save
-
-**Cycling:**
-- `cycling.v_cycling_routes_overview` - pregled biciklističkih ruta
-- `cycling.v_cycling_infrastructure_by_country` - infrastruktura po državama
-
-**Cross-domain:**
-- `tourism.v_sava_basin_tourism_index` - turistički indeks Save
-- `core.v_distance_to_sava_analysis` - analiza udaljenosti od Save
-
-### Automatski backup
-
-Konfiguriraj automatski backup sustav:
+Script for automatic daily backup:
 
 ```bash
-# Učini skriptu izvršnom
-chmod +x savahub_backup.sh
-
-# Testiraj ručno
-savahub_backup.sh
-
-# Dodaj u crontab za dnevni backup u 2:00
-crontab -e
-# Dodaj liniju:
-# 0 2 * * * savahub_backup.sh
+chmod +x savahub_daily_backup.sh
+./savahub_daily_backup.sh
 ```
 
-Backup skripta automatski:
-- Kreira full, schema-only i data-only backupove
-- Zadržava backupove zadnjih 30 dana
-- Organizira po datumima
-- Dodaje timestamp u ime datoteke
+**What it does:**
+- Creates complete backup (`pg_dump`)
+- Retains backups for the last 30 days
+- Organises by date
+- Adds timestamp to filename
 
 ---
 
-## Održavanje
+## Maintenance
 
-### Backup baze
+### Database Backup
 
-#### Kompletni backup (struktura + podaci)
+#### Complete Backup (structure + data)
 
 ```bash
 pg_dump -U postgres -d savahub -F c -f savahub_backup_$(date +%Y%m%d).dump
 ```
 
-#### Samo struktura (DDL)
+#### Structure Only (DDL)
 
 ```bash
 pg_dump -U postgres -d savahub -s -f savahub_schema_backup_$(date +%Y%m%d).sql
 ```
 
-#### Samo podaci
+#### Data Only
 
 ```bash
 pg_dump -U postgres -d savahub -a -f savahub_data_backup_$(date +%Y%m%d).sql
 ```
 
-### Restore iz backup‑a
+### Restore from Backup
 
-#### Iz custom format (.dump)
+#### From Custom Format (.dump)
 
 ```bash
 pg_restore -U postgres -d savahub -c savahub_backup_20250115.dump
 ```
 
-#### Iz SQL datoteke
+#### From SQL File
 
 ```bash
 psql -U postgres -d savahub -f savahub_schema_backup_20250115.sql
 ```
 
-### Kreiranje mjesečnih particija
+### Creating Monthly Partitions
 
-SavaHub koristi particije za `nautical.vessel_position` i `cycling.counter_reading`.
+SavaHub uses partitions for `nautical.vessel_position` and `cycling.counter_reading`.
 
-Seed automatski kreira particije za Q1 2025. Za dodavanje novih particija:
+Seed automatically creates partitions for Q1 2025. To add new partitions:
 
 ```sql
--- Za februar 2026
+-- For February 2026
 SELECT core.create_monthly_partition('nautical', 'vessel_position', 2026, 2);
 SELECT core.create_monthly_partition('cycling', 'counter_reading', 2026, 2);
 
--- Ili za cijelu godinu (2026)
+-- Or for the entire year (2026)
 DO $$
 BEGIN
     FOR month IN 1..12 LOOP
@@ -431,7 +422,7 @@ END;
 $$;
 ```
 
-### Monitoring veličine baze
+### Monitoring Database Size
 
 ```sql
 SELECT
@@ -444,64 +435,64 @@ ORDER BY pg_total_relation_size(schemaname||'.'||tablename) DESC
 LIMIT 20;
 ```
 
-### Vacuum i analyze
+### Vacuum and Analyse
 
 ```bash
-# Puni vacuum (može trajati)
+# Full vacuum (may take time)
 psql -U postgres -d savahub -c "VACUUM FULL ANALYZE;"
 
-# Običan vacuum (brži)
+# Regular vacuum (faster)
 psql -U postgres -d savahub -c "VACUUM ANALYZE;"
 ```
 
 ---
 
-## Integracija s SAVA_TOURISM_DB
+## Integration with SAVA_TOURISM_DB
 
-SAVA_HUB se može povezati s SAVA_TOURISM_DB analitičkom bazom koristeći **PostgreSQL Foreign Data Wrapper (FDW)**.
+SAVA_HUB can be connected to the SAVA_TOURISM_DB analytical database using **PostgreSQL Foreign Data Wrapper (FDW)**.
 
-### Pregled integracije
+### Integration Overview
 
-- **SAVA_HUB** = Operativna baza (pojedinačni objekti, eventi, real-time tracking)
-- **SAVA_TOURISM_DB** = Analitička baza (agregirane statistike, BI paneli)
+- **SAVA_HUB** = Operational database (individual objects, events, real-time tracking)
+- **SAVA_TOURISM_DB** = Analytical database (aggregated statistics, BI panels)
 
-FDW omogućava:
-- Pristup vanjskim tablicama kao da su lokalne
-- JOIN-ove između dvije baze
-- Unified view-i koji kombiniraju podatke iz obje baze
+FDW enables:
+- Access to foreign tables as if they were local
+- JOINs between two databases
+- Unified views combining data from both databases
 
-### Brza instalacija
+### Quick Installation
 
 ```bash
-# 1. Pripremi credentials (uredi template)
+# 1. Prepare credentials (edit template)
 nano savahub_fdw_config_template.sql
 
-# 2. Pokreni FDW integraciju
+# 2. Run FDW integration
 psql -d savahub -f savahub_fdw_integration.sql
 ```
 
-### Rezultat integracije
+### Integration Result
 
-Nakon uspješne integracije imat ćeš:
+After successful integration, you will have:
 
-1. **Novu shemu `external`** - sadrži foreign tablice iz SAVA_TOURISM_DB:
+1. **New schema `external`** - contains foreign tables from SAVA_TOURISM_DB:
    - `external.accommodation_statistics`
    - `external.visitor_statistics`
    - `external.infrastructure_index`
    - `external.tourism_products_overview`
-   - itd.
+   - etc.
 
-2. **Novu shemu `integration`** - unified view-i:
-   - `integration.v_accommodation_comparison` - usporedba registra i statistike
-   - `integration.v_country_tourism_stats` - objedinjeni pregled po državama
-   - `integration.v_visitor_statistics_enriched` - statistika posjetitelja s kontekstom
-   - `integration.v_sava_corridor_infrastructure` - pregled infrastrukture
-   - `integration.v_tourism_products_combined` - proizvodi i atrakcije
+2. **New schema `integration`** - unified views:
+   - `integration.v_accommodation_comparison` - registry and statistics comparison
+   - `integration.v_country_tourism_stats` - consolidated country overview
+   - `integration.v_visitor_statistics_enriched` - visitor statistics with context
+   - `integration.v_sava_corridor_infrastructure` - infrastructure overview
+   - `integration.v_tourism_products_combined` - products and attractions
 
-### Primjer korištenja
+### Usage Example
 
 ```sql
--- Pristup vanjskoj tablici
+-- Access foreign table
 SELECT * FROM external.accommodation_statistics
 WHERE country_code = 'HR' AND year = 2024;
 
@@ -513,7 +504,7 @@ SELECT
     avg_arrivals_per_accommodation
 FROM integration.v_country_tourism_stats;
 
--- Join između dvije baze
+-- Join between two databases
 SELECT 
     acc.name AS hotel_name,
     stats.arrivals,
@@ -524,124 +515,124 @@ JOIN external.accommodation_statistics stats
 WHERE stats.year = 2024;
 ```
 
-### Detaljnu dokumentaciju vidi u:
+### For Detailed Documentation See:
 
 **[FDW_INTEGRATION_README.md](FDW_INTEGRATION_README.md)**
 
-Uključuje:
-- Detaljnu arhitekturu
-- Step-by-step instalaciju
-- Sve dostupne view-e i funkcije
-- Use case primjere
-- Security i troubleshooting
+Includes:
+- Detailed architecture
+- Step-by-step installation
+- All available views and functions
+- Use case examples
+- Security and troubleshooting
 
 ---
 
-## Česte greške i rješenja
+## Common Errors and Solutions
 
-### Greška: `FATAL: Peer authentication failed for user "postgres"`
+### Error: `FATAL: Peer authentication failed for user "postgres"`
 
-**Uzrok:** PostgreSQL je konfiguriran da koristi peer autentifikaciju za lokalnog korisnika.
+**Cause:** PostgreSQL is configured to use peer authentication for local user.
 
-**Rješenje 1:** Koristi `savahub_admin` umjesto `postgres`:
+**Solution 1:** Use `savahub_admin` instead of `postgres`:
 
 ```bash
 psql -U savahub_admin -d savahub -f savahub_schema.sql
 ```
 
-**Rješenje 2:** Pokreni kao Unix user `postgres`:
+**Solution 2:** Run as Unix user `postgres`:
 
 ```bash
 sudo -u postgres psql -d savahub -f savahub_schema.sql
 ```
 
-**Rješenje 3:** Promijeni `pg_hba.conf` da koristi `md5` ili `scram-sha-256` autentifikaciju:
+**Solution 3:** Change `pg_hba.conf` to use `md5` or `scram-sha-256` authentication:
 
 ```bash
 sudo nano /etc/postgresql/14/main/pg_hba.conf
 ```
 
-Promijeni liniju:
+Change the line:
 
 ```
 local   all   postgres   peer
 ```
 
-u:
+to:
 
 ```
 local   all   postgres   md5
 ```
 
-Zatim restart PostgreSQL:
+Then restart PostgreSQL:
 
 ```bash
 sudo systemctl restart postgresql
 ```
 
-### Greška: `ERROR: type "..." already exists`
+### Error: `ERROR: type "..." already exists`
 
-**Uzrok:** Pokušavaš pokrenuti `savahub_schema.sql` u bazi koja već ima SavaHub objekte.
+**Cause:** You are trying to run `savahub_schema.sql` in a database that already has SavaHub objects.
 
-**Rješenje:** Koristi reset skriptu:
-
-```bash
-psql -U postgres -d savahub -f savahub_reset.sql
-```
-
-Ili ručno dropaj sheme prije nego pokreneš schema DDL.
-
-### Greška: `ERROR: column "client_ip" is of type inet but expression is of type text`
-
-**Uzrok:** Stara verzija `audit.log_change()` funkcije u bazi.
-
-**Rješenje:** Pokreni `savahub_patch.sql` koji ispravlja funkciju:
-
-```bash
-psql -U postgres -d savahub -f savahub_patch.sql
-```
-
-### Greška: `ERROR: relation "tourism.attraction" does not exist`
-
-**Uzrok:** Nisi pokrenuo `savahub_patch.sql`.
-
-**Rješenje:**
-
-```bash
-psql -U postgres -d savahub -f savahub_patch.sql
-```
-
-### Seed završava s `ROLLBACK` umjesto `COMMIT`
-
-**Uzrok:** Greška negdje u seed skripti (najčešće missing FK ili audit trigger problem).
-
-**Rješenje:**
-
-1. Provjeri output – potraži prvu liniju koja počinje s `ERROR:`
-2. Najčešći problemi:
-   - Missing patch: pokreni `savahub_patch.sql` i `savahub_patch2.sql`
-   - Audit funkcija nije ispravljena: vidi [Greška: column "client_ip"](#greška-error-column-client_ip-is-of-type-inet-but-expression-is-of-type-text)
-3. Ako i dalje ne radi, koristi reset:
+**Solution:** Use the reset script:
 
 ```bash
 psql -U postgres -d savahub -f savahub_reset.sql
 ```
 
-### View `v_monthly_nights` ne vraća podatke
+Or manually drop schemas before running schema DDL.
 
-**Uzrok:** Nema zapisa u `tourism.accommodation_stats`.
+### Error: `ERROR: column "client_ip" is of type inet but expression is of type text`
 
-**Rješenje:** Pokreni `savahub_patch2.sql` koji dodaje primjer statistike:
+**Cause:** Old version of `audit.log_change()` function in database.
+
+**Solution:** Run `savahub_patch.sql` which fixes the function:
+
+```bash
+psql -U postgres -d savahub -f savahub_patch.sql
+```
+
+### Error: `ERROR: relation "tourism.attraction" does not exist`
+
+**Cause:** You have not run `savahub_patch.sql`.
+
+**Solution:**
+
+```bash
+psql -U postgres -d savahub -f savahub_patch.sql
+```
+
+### Seed Ends with `ROLLBACK` Instead of `COMMIT`
+
+**Cause:** Error somewhere in the seed script (most commonly missing FK or audit trigger problem).
+
+**Solution:**
+
+1. Check output – look for the first line starting with `ERROR:`
+2. Most common problems:
+   - Missing patch: run `savahub_patch.sql` and `savahub_patch2.sql`
+   - Audit function not fixed: see [Error: column "client_ip"](#error-error-column-client_ip-is-of-type-inet-but-expression-is-of-type-text)
+3. If it still does not work, use reset:
+
+```bash
+psql -U postgres -d savahub -f savahub_reset.sql
+```
+
+### View `v_monthly_nights` Returns No Data
+
+**Cause:** No records in `tourism.accommodation_stats`.
+
+**Solution:** Run `savahub_patch2.sql` which adds sample statistics:
 
 ```bash
 psql -U postgres -d savahub -f savahub_patch2.sql
 ```
 
-### `audit.change_log` je prazan iako radim INSERT/UPDATE
+### `audit.change_log` is Empty Despite INSERT/UPDATE Operations
 
-**Uzrok:** Audit trigger nije konfiguriran za tu tablicu.
+**Cause:** Audit trigger is not configured for that table.
 
-**Rješenje:** `savahub_patch2.sql` dodaje audit triggere za glavne tablice. Ako trebaš audit na dodatnim tablicama:
+**Solution:** `savahub_patch2.sql` adds audit triggers for main tables. If you need audit on additional tables:
 
 ```sql
 CREATE TRIGGER trg_<table>_audit
@@ -649,43 +640,45 @@ AFTER INSERT OR UPDATE OR DELETE ON <schema>.<table>
 FOR EACH ROW EXECUTE FUNCTION audit.log_change();
 ```
 
-### PostGIS funkcije ne rade
+### PostGIS Functions Do Not Work
 
-**Uzrok:** PostGIS ekstenzija nije instalirana.
+**Cause:** PostGIS extension is not installed.
 
-**Rješenje:**
+**Solution:**
 
 ```bash
-# Na Ubuntu/Debian
+# On Ubuntu/Debian
 sudo apt-get install postgresql-14-postgis-3
 
-# Zatim u bazi
+# Then in database
 psql -U postgres -d savahub -c "CREATE EXTENSION IF NOT EXISTS postgis;"
 ```
 
 ---
 
-## Kontakt i podrška
+## Contact and Support
 
-Za pitanja ili probleme:
+For questions or issues:
 
-- **Tehnička specifikacija:** `Isporuka_V_eng.tex`
-- **Projekt:** SAVA_HUB
-- **Datum:** Siječanj 2025
+- **Technical specification:** `Isporuka_V_eng.tex`
+- **Project:** SAVA_HUB
+- **Date:** January 2025
 
 ---
 
 ## Changelog
 
-### Verzija 1.0 (Siječanj 2025)
-- Inicijalna instalacija
-- Sheme: core, tourism, nautical, cycling, reference, audit
-- SBTCS klasifikacija
-- Osnovni seed podaci (4 države, primjeri smještaja/marine/rute)
-- Audit sustav
-- View‑ovi za reporting
-- Particionirane tablice (vessel_position, counter_reading)
+### Version 1.0 (January 2025)
+- Initial installation
+- Schemas: core, tourism, nautical, cycling, reference, audit
+- SBTCS classification
+- Basic seed data (4 countries, sample accommodation/marina/route)
+- Audit system
+- Views for reporting
+- Partitioned tables (vessel_position, counter_reading)
 
 ---
 
-**Kraj dokumentacije**
+<p align="center">
+  <em>© 2025 | Project HR-ISRBC-343723-CS-QCBS | ISRBC</em>
+</p>
