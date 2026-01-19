@@ -1,0 +1,331 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.5 Chrome/138.0.7204.251 Electron/37.6.1 Safari/537.36" version="28.2.5">
+  <diagram name="SavaHub Database Schema" id="savahub-db">
+    <mxGraphModel dx="4074" dy="2500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="audit-package" value="audit (Audit Trail)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="580" y="770" width="320" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="change_log" value="change_log" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="audit-package" vertex="1">
+          <mxGeometry y="26" width="320" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="change_log_pk" value="PK  change_id: BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="change_log" vertex="1">
+          <mxGeometry y="26" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="change_log_fields" value="     changed_at: TIMESTAMPTZ&#xa;     schema_name: TEXT&#xa;     table_name: TEXT&#xa;     operation: CHAR(1)  [I/U/D]&#xa;     old_data: JSONB&#xa;     new_data: JSONB&#xa;     changed_by: TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="change_log" vertex="1">
+          <mxGeometry y="52" width="320" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="1" source="location" target="accommodation" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="admin_unit" target="accommodation" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="1" source="location" target="attraction" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="1" source="location" target="event" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="1" source="location" target="marina" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="1" source="location" target="counter" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="1" source="sbtcs_class" target="marina" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="1" source="vessel_position" target="route" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="sbtcs_class_pk" target="admin_unit">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="730" y="445" as="sourcePoint" />
+            <mxPoint x="1320" y="366" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-5" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="1970" y="80" width="619" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="cycling-package" value="cycling (Cycling Infrastructure)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="o85hVv0N2SJ8j3KkVHX8-5" vertex="1">
+          <mxGeometry width="619" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="rel16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-5" source="counter" target="counter_reading" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="counter_reading" value="counter_reading (Partitioned)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-5" vertex="1">
+          <mxGeometry x="29" y="680" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="counter_reading_pk" value="PK  reading_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="counter_reading" vertex="1">
+          <mxGeometry y="26" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="counter_reading_fk" value="FK  counter_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="counter_reading" vertex="1">
+          <mxGeometry y="52" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="counter_reading_fields" value="     reading_time: TIMESTAMPTZ&#xa;     cyclists_total: INTEGER" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="counter_reading" vertex="1">
+          <mxGeometry y="78" width="340" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="counter" value="counter" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-5" vertex="1">
+          <mxGeometry x="229" y="385" width="360" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="counter_pk" value="PK  counter_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="counter" vertex="1">
+          <mxGeometry y="26" width="360" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="counter_fk" value="FK  location_id: UUID&#xa;FK  route_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="counter" vertex="1">
+          <mxGeometry y="52" width="360" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="counter_fields" value="     name: TEXT&#xa;     counter_type: VARCHAR(20)&#xa;     manufacturer: TEXT&#xa;     installation_date: DATE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="counter" vertex="1">
+          <mxGeometry y="92" width="360" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="rel15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-5" source="route" target="counter" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="route" value="route" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-5" vertex="1">
+          <mxGeometry x="19" y="46" width="360" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="route_pk" value="PK  route_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="route" vertex="1">
+          <mxGeometry y="26" width="360" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="route_fk" value="FK  kstss_code: VARCHAR(7)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="route" vertex="1">
+          <mxGeometry y="52" width="360" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="route_fields" value="     route_code: VARCHAR(20)&#xa;     name: TEXT&#xa;     route_type: VARCHAR(20)&#xa;     eurovelo_number: INTEGER&#xa;     total_length_km: NUMERIC(8,2)&#xa;     sava_basin_length_km: NUMERIC(8,2)&#xa;     difficulty_level: VARCHAR(20)&#xa;     surface_type_primary: VARCHAR(20)&#xa;     elevation_gain_m: INTEGER&#xa;     countries_crossed: VARCHAR(2)[]&#xa;     geometry: GEOMETRY(LINESTRING)&#xa;     signage_status: VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="route" vertex="1">
+          <mxGeometry y="78" width="360" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" edge="1" parent="1" source="sbtcs_class" target="vessel_position">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="730" y="765" as="sourcePoint" />
+            <mxPoint x="3149" y="466" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-10" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="1360" y="80" width="560" height="598" as="geometry" />
+        </mxCell>
+        <mxCell id="tourism-package" value="tourism (Tourism Facilities &amp; Statistics)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" parent="o85hVv0N2SJ8j3KkVHX8-10" vertex="1">
+          <mxGeometry width="560" height="598" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-10" source="accommodation" target="accommodation_stats" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="event" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-10" vertex="1">
+          <mxGeometry x="300" y="387" width="190" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="event_pk" value="PK  event_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="event" vertex="1">
+          <mxGeometry y="26" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="event_fk" value="FK  location_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="event" vertex="1">
+          <mxGeometry y="52" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="event_fields" value="     name: TEXT&#xa;     description: TEXT&#xa;     event_type: VARCHAR(20)&#xa;     start_date: DATE&#xa;     end_date: DATE&#xa;     expected_visitors: INTEGER" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="event" vertex="1">
+          <mxGeometry y="78" width="190" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="attraction" value="attraction" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-10" vertex="1">
+          <mxGeometry x="30" y="402" width="210" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="attraction_pk" value="PK  attraction_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="attraction" vertex="1">
+          <mxGeometry y="26" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attraction_fk" value="FK  location_id: UUID&#xa;FK  kstss_code: VARCHAR(7)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="attraction" vertex="1">
+          <mxGeometry y="52" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="attraction_fields" value="     name: TEXT&#xa;     description: TEXT&#xa;     opening_hours: TEXT&#xa;     entrance_fee: NUMERIC(10,2)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="attraction" vertex="1">
+          <mxGeometry y="92" width="210" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation_stats" value="accommodation_stats" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-10" vertex="1">
+          <mxGeometry x="300" y="48" width="240" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation_stats_pk" value="PK  stats_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="accommodation_stats" vertex="1">
+          <mxGeometry y="26" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation_stats_fk" value="FK  accommodation_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="accommodation_stats" vertex="1">
+          <mxGeometry y="52" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation_stats_fields" value="     year: INTEGER&#xa;     month: INTEGER&#xa;     arrivals_domestic: INTEGER&#xa;     arrivals_foreign: INTEGER&#xa;     nights_domestic: INTEGER&#xa;     nights_foreign: INTEGER&#xa;     available_bed_nights: INTEGER&#xa;     occupancy_rate_beds: NUMERIC(5,2)&#xa;     occupancy_rate_rooms: NUMERIC(5,2)&#xa;     avg_length_of_stay: NUMERIC(4,2)&#xa;     revenue_total: NUMERIC(12,2)&#xa;     adr: NUMERIC(10,2)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="accommodation_stats" vertex="1">
+          <mxGeometry y="78" width="240" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation" value="accommodation" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-10" vertex="1">
+          <mxGeometry x="30" y="48" width="210" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation_pk" value="PK  accommodation_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="accommodation" vertex="1">
+          <mxGeometry y="26" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation_fk" value="FK  location_id: UUID&#xa;FK  kstss_code: VARCHAR(7)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="accommodation" vertex="1">
+          <mxGeometry y="52" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="accommodation_fields" value="     name: TEXT&#xa;     name_en: TEXT&#xa;     category_stars: INTEGER&#xa;     chain_brand: TEXT&#xa;     owner_type: VARCHAR(20)&#xa;     year_established: INTEGER&#xa;     total_rooms: INTEGER&#xa;     total_beds: INTEGER&#xa;     extra_beds: INTEGER&#xa;     seasonal_operation: BOOLEAN&#xa;     bike_friendly: BOOLEAN&#xa;     eco_certified: BOOLEAN&#xa;     accessibility_level: VARCHAR(20)&#xa;     website_url: TEXT&#xa;     status: VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="accommodation" vertex="1">
+          <mxGeometry y="92" width="210" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="accommodation" source="accommodation" target="accommodation_fields">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-11" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="950" y="80" width="320" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="core-package" value="core (Geographic &amp; Reference Data)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" parent="o85hVv0N2SJ8j3KkVHX8-11" vertex="1">
+          <mxGeometry width="320" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-11" source="country" target="admin_unit" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-11" source="admin_unit" target="location" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="location" value="location" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-11" vertex="1">
+          <mxGeometry x="39" y="540" width="250" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="location_pk" value="PK  location_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="location" vertex="1">
+          <mxGeometry y="26" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="location_fk" value="FK  admin_unit_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="location" vertex="1">
+          <mxGeometry y="52" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="location_fields" value="     address_line1: TEXT&#xa;     postal_code: VARCHAR(10)&#xa;     city: TEXT&#xa;     latitude: NUMERIC(9,6)&#xa;     longitude: NUMERIC(9,6)&#xa;     elevation_m: NUMERIC(6,2)&#xa;     river_km: NUMERIC(7,2)&#xa;     river_bank: CHAR(1)&#xa;     geocode_source: VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="location" vertex="1">
+          <mxGeometry y="78" width="250" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_unit" value="admin_unit" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-11" vertex="1">
+          <mxGeometry x="39" y="260" width="250" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_unit_pk" value="PK  unit_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="admin_unit" vertex="1">
+          <mxGeometry y="26" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_unit_fk" value="FK  country_code: VARCHAR(2)&#xa;FK  parent_unit_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="admin_unit" vertex="1">
+          <mxGeometry y="52" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_unit_fields" value="     admin_level: VARCHAR(20)&#xa;     nuts_code: VARCHAR(10)&#xa;     name_local: TEXT&#xa;     name_en: TEXT&#xa;     in_sava_basin: BOOLEAN&#xa;     basin_coverage_pct: NUMERIC(5,2)&#xa;     area_km2: NUMERIC(10,2)&#xa;     geometry: GEOMETRY(MULTIPOLYGON)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="admin_unit" vertex="1">
+          <mxGeometry y="92" width="250" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="country" value="country" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-11" vertex="1">
+          <mxGeometry x="39" y="46" width="250" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="country_pk" value="PK  country_code: VARCHAR(2)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="country" vertex="1">
+          <mxGeometry y="26" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="country_fields" value="     country_code3: VARCHAR(3)&#xa;     name_en: TEXT&#xa;     name_hr: TEXT&#xa;     capital_city: TEXT&#xa;     currency_code: VARCHAR(3)&#xa;     is_sava_country: BOOLEAN&#xa;     is_eu_member: BOOLEAN&#xa;     geometry: GEOMETRY(MULTIPOLYGON)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="country" vertex="1">
+          <mxGeometry y="52" width="250" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-12" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="470" y="80" width="410" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="reference-package" value="reference (SBTCS Classification)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" parent="o85hVv0N2SJ8j3KkVHX8-12" vertex="1">
+          <mxGeometry width="410" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-12" source="sbtcs_domain" target="sbtcs_category" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-12" source="sbtcs_category" target="sbtcs_subcategory" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-12" source="sbtcs_subcategory" target="sbtcs_class" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_class" value="sbtcs_class" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-12" vertex="1">
+          <mxGeometry x="20" y="505" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_class_pk" value="PK  class_code: VARCHAR(7)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="sbtcs_class" vertex="1">
+          <mxGeometry y="26" width="260" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_class_fk" value="FK  subcategory_code: VARCHAR(5)&#xa;FK  domain_code: VARCHAR(1)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="sbtcs_class" vertex="1">
+          <mxGeometry y="52" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_class_fields" value="     name_en: TEXT&#xa;     attributes: JSONB" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="sbtcs_class" vertex="1">
+          <mxGeometry y="92" width="260" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_subcategory" value="sbtcs_subcategory" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-12" vertex="1">
+          <mxGeometry x="90" y="350" width="280" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_subcategory_pk" value="PK  subcategory_code: VARCHAR(5)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="sbtcs_subcategory" vertex="1">
+          <mxGeometry y="26" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_subcategory_fk" value="FK  category_code: VARCHAR(3)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="sbtcs_subcategory" vertex="1">
+          <mxGeometry y="52" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_subcategory_fields" value="     name_en: TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="sbtcs_subcategory" vertex="1">
+          <mxGeometry y="78" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_category" value="sbtcs_category" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-12" vertex="1">
+          <mxGeometry x="20" y="190" width="280" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_category_pk" value="PK  category_code: VARCHAR(3)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="sbtcs_category" vertex="1">
+          <mxGeometry y="26" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_category_fk" value="FK  domain_code: VARCHAR(1)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="sbtcs_category" vertex="1">
+          <mxGeometry y="52" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_category_fields" value="     name_en: TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="sbtcs_category" vertex="1">
+          <mxGeometry y="78" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_domain" value="sbtcs_domain" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-12" vertex="1">
+          <mxGeometry x="100" y="46" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_domain_pk" value="PK  domain_code: VARCHAR(1)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="sbtcs_domain" vertex="1">
+          <mxGeometry y="26" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sbtcs_domain_fields" value="     name_en: TEXT&#xa;     description: TEXT&#xa;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="sbtcs_domain" vertex="1">
+          <mxGeometry y="52" width="280" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-17" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="390" y="1010" width="910" height="373" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel" value="vessel" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-17" vertex="1">
+          <mxGeometry x="325" y="58" width="220" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel_pk" value="PK  vessel_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="vessel" vertex="1">
+          <mxGeometry y="26" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel_fk" value="FK  home_marina_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="vessel" vertex="1">
+          <mxGeometry y="52" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel_fields" value="     registration_number: VARCHAR(50)&#xa;     vessel_name: TEXT&#xa;     vessel_type: VARCHAR(20)&#xa;     length_m: NUMERIC(5,2)&#xa;     draft_m: NUMERIC(4,2)&#xa;     registration_country: VARCHAR(2)&#xa;     year_built: INTEGER" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="vessel" vertex="1">
+          <mxGeometry y="78" width="220" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="rel12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-17" source="marina" target="vessel" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;" parent="o85hVv0N2SJ8j3KkVHX8-17" source="vessel" target="vessel_position" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel_position" value="vessel_position (Partitioned)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-17" vertex="1">
+          <mxGeometry x="612" y="56" width="215" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel_position_pk" value="PK  position_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="vessel_position" vertex="1">
+          <mxGeometry y="26" width="215" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel_position_fk" value="FK  vessel_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="vessel_position" vertex="1">
+          <mxGeometry y="52" width="215" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vessel_position_fields" value="     recorded_at: TIMESTAMPTZ&#xa;     latitude: NUMERIC(9,6)&#xa;     longitude: NUMERIC(9,6)&#xa;     river_km: NUMERIC(7,2)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="vessel_position" vertex="1">
+          <mxGeometry y="78" width="215" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-16" value="" style="group" vertex="1" connectable="0" parent="o85hVv0N2SJ8j3KkVHX8-17">
+          <mxGeometry width="910" height="373" as="geometry" />
+        </mxCell>
+        <mxCell id="nautical-package" value="nautical (Nautical Infrastructure)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="o85hVv0N2SJ8j3KkVHX8-16" vertex="1">
+          <mxGeometry width="910" height="373" as="geometry" />
+        </mxCell>
+        <mxCell id="marina" value="marina" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="o85hVv0N2SJ8j3KkVHX8-16" vertex="1">
+          <mxGeometry x="37" y="58" width="230" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="marina_pk" value="PK  marina_id: UUID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=4" parent="marina" vertex="1">
+          <mxGeometry y="26" width="230" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="marina_fk" value="FK  location_id: UUID&#xa;FK  kstss_code: VARCHAR(7)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2" parent="marina" vertex="1">
+          <mxGeometry y="52" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="marina_fields" value="     name: TEXT&#xa;     marina_type: VARCHAR(20)&#xa;     river_km: NUMERIC(7,2)&#xa;     river_bank: CHAR(1)&#xa;     total_berths: INTEGER&#xa;     berths_visitors: INTEGER&#xa;     berths_permanent: INTEGER&#xa;     max_boat_length_m: NUMERIC(5,2)&#xa;     has_fuel_station: BOOLEAN&#xa;     has_electricity: BOOLEAN&#xa;     has_water: BOOLEAN&#xa;     has_repair_service: BOOLEAN&#xa;     operating_season: TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="marina" vertex="1">
+          <mxGeometry y="92" width="230" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-23" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 4;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1250" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-24" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=1 4;" vertex="1" parent="1">
+          <mxGeometry x="100" y="90" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="o85hVv0N2SJ8j3KkVHX8-25" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;SAVAHUB DATABASE SCHEMA&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;Sava Basin Tourism Hub&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;Schemas:&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;• reference - SBTCS Classification&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;• core - Geographic data (countries, admin units, locations)&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;• tourism - Accommodation, attractions, events&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;• nautical - Marinas, vessels, positions&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;• cycling - Routes, counters, readings&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;• audit - Change tracking&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;Key Features:&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;- PostGIS geometry support&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;- Monthly partitioning for high-volume data&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;- SBTCS tourism classification standard&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236);&quot;&gt;&lt;span style=&quot;forced-color-adjust: none; font-family: Helvetica; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; color: rgb(51, 51, 51); font-weight: 700; text-align: left; background-color: rgb(236, 236, 236); float: none; display: inline !important;&quot;&gt;- Multi-country Sava River coverage&lt;/span&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1670" y="1006.5" width="690" height="380" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

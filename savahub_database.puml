@@ -1,0 +1,437 @@
+@startuml savahub_database
+
+!define primary_key(x) <u>x</u>
+!define foreign_key(x) <i>x</i>
+!define not_null(x) <b>x</b>
+
+' Styling
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam classBackgroundColor lightblue
+skinparam classBorderColor darkblue
+
+' ============================================================================
+' REFERENCE SCHEMA - SBTCS Classification System
+' ============================================================================
+package "reference" #FFFFCC {
+  
+  entity "sbtcs_domain" as sbtcs_domain {
+    primary_key(domain_code): VARCHAR(1)
+    --
+    not_null(name_en): TEXT
+    description: TEXT
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "sbtcs_category" as sbtcs_category {
+    primary_key(category_code): VARCHAR(3)
+    --
+    foreign_key(not_null(domain_code)): VARCHAR(1)
+    not_null(name_en): TEXT
+    description: TEXT
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "sbtcs_subcategory" as sbtcs_subcategory {
+    primary_key(subcategory_code): VARCHAR(5)
+    --
+    foreign_key(not_null(category_code)): VARCHAR(3)
+    not_null(name_en): TEXT
+    description: TEXT
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "sbtcs_class" as sbtcs_class {
+    primary_key(class_code): VARCHAR(7)
+    --
+    foreign_key(subcategory_code): VARCHAR(5)
+    foreign_key(not_null(domain_code)): VARCHAR(1)
+    not_null(name_en): TEXT
+    description: TEXT
+    attributes: JSONB
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+}
+
+' ============================================================================
+' CORE SCHEMA - Geographic & Reference Data
+' ============================================================================
+package "core" #CCFFCC {
+  
+  entity "country" as country {
+    primary_key(country_code): VARCHAR(2)
+    --
+    not_null(country_code3): VARCHAR(3)
+    not_null(numeric_code): INT
+    not_null(name_hr): TEXT
+    not_null(name_en): TEXT
+    name_local: TEXT
+    capital_city: TEXT
+    currency_code: VARCHAR(3)
+    phone_prefix: VARCHAR(10)
+    not_null(is_sava_country): BOOLEAN
+    not_null(is_eu_member): BOOLEAN
+    geometry: GEOMETRY(MULTIPOLYGON, 4326)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "admin_unit" as admin_unit {
+    primary_key(unit_id): UUID
+    --
+    foreign_key(not_null(country_code)): VARCHAR(2)
+    foreign_key(parent_unit_id): UUID
+    not_null(admin_level): VARCHAR(20)
+    nuts_code: VARCHAR(10)
+    national_code: VARCHAR(20)
+    name_local: TEXT
+    name_en: TEXT
+    not_null(in_sava_basin): BOOLEAN
+    basin_coverage_pct: NUMERIC(5,2)
+    area_km2: NUMERIC(10,2)
+    population: INTEGER
+    population_year: INTEGER
+    geometry: GEOMETRY(MULTIPOLYGON, 4326)
+    centroid: GEOMETRY(POINT, 4326)
+    valid_from: DATE
+    valid_to: DATE
+    not_null(is_active): BOOLEAN
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "location" as location {
+    primary_key(location_id): UUID
+    --
+    foreign_key(admin_unit_id): UUID
+    address_line1: TEXT
+    address_line2: TEXT
+    postal_code: VARCHAR(10)
+    city: TEXT
+    latitude: NUMERIC(9,6)
+    longitude: NUMERIC(9,6)
+    elevation_m: NUMERIC(6,2)
+    river_km: NUMERIC(7,2)
+    river_bank: CHAR(1)
+    geocode_source: VARCHAR(20)
+    geocode_accuracy: VARCHAR(20)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "sava_river_reference" as sava_river_reference {
+    primary_key(segment_id): UUID
+    --
+    not_null(river_km_from): NUMERIC(7,2)
+    not_null(river_km_to): NUMERIC(7,2)
+    geometry: GEOMETRY(LINESTRING, 4326)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+}
+
+' ============================================================================
+' TOURISM SCHEMA
+' ============================================================================
+package "tourism" #FFCCCC {
+  
+  entity "accommodation" as accommodation {
+    primary_key(accommodation_id): UUID
+    --
+    foreign_key(not_null(location_id)): UUID
+    foreign_key(not_null(kstss_code)): VARCHAR(7)
+    national_id: VARCHAR(50)
+    not_null(name): TEXT
+    name_en: TEXT
+    category_stars: INTEGER
+    chain_brand: TEXT
+    owner_type: VARCHAR(20)
+    operator_name: TEXT
+    year_established: INTEGER
+    total_rooms: INTEGER
+    total_beds: INTEGER
+    extra_beds: INTEGER
+    seasonal_operation: BOOLEAN
+    season_start_month: INTEGER
+    season_end_month: INTEGER
+    bike_friendly: BOOLEAN
+    eco_certified: BOOLEAN
+    accessibility_level: VARCHAR(20)
+    website_url: TEXT
+    email: TEXT
+    phone: TEXT
+    not_null(status): VARCHAR(20)
+    data_source: TEXT
+    last_verified_date: DATE
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "accommodation_stats" as accommodation_stats {
+    primary_key(stats_id): UUID
+    --
+    foreign_key(not_null(accommodation_id)): UUID
+    not_null(year): INTEGER
+    not_null(month): INTEGER
+    arrivals_domestic: INTEGER
+    arrivals_foreign: INTEGER
+    nights_domestic: INTEGER
+    nights_foreign: INTEGER
+    available_bed_nights: INTEGER
+    occupancy_rate_beds: NUMERIC(5,2)
+    occupancy_rate_rooms: NUMERIC(5,2)
+    avg_length_of_stay: NUMERIC(4,2)
+    revenue_total: NUMERIC(12,2)
+    revenue_eur: NUMERIC(12,2)
+    adr: NUMERIC(10,2)
+    revpar: NUMERIC(10,2)
+    data_quality: VARCHAR(20)
+    source_system: TEXT
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "attraction" as attraction {
+    primary_key(attraction_id): UUID
+    --
+    foreign_key(not_null(location_id)): UUID
+    foreign_key(not_null(kstss_code)): VARCHAR(7)
+    not_null(name): TEXT
+    description: TEXT
+    opening_hours: TEXT
+    entrance_fee: NUMERIC(10,2)
+    not_null(status): VARCHAR(20)
+    not_null(data_quality): VARCHAR(20)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "event" as event {
+    primary_key(event_id): UUID
+    --
+    foreign_key(not_null(location_id)): UUID
+    not_null(name): TEXT
+    description: TEXT
+    not_null(event_type): VARCHAR(20)
+    not_null(start_date): DATE
+    not_null(end_date): DATE
+    expected_visitors: INTEGER
+    not_null(status): VARCHAR(20)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+}
+
+' ============================================================================
+' NAUTICAL SCHEMA
+' ============================================================================
+package "nautical" #CCCCFF {
+  
+  entity "marina" as marina {
+    primary_key(marina_id): UUID
+    --
+    foreign_key(not_null(location_id)): UUID
+    foreign_key(not_null(kstss_code)): VARCHAR(7)
+    not_null(name): TEXT
+    not_null(marina_type): VARCHAR(20)
+    river_km: NUMERIC(7,2)
+    river_bank: CHAR(1)
+    total_berths: INTEGER
+    berths_visitors: INTEGER
+    berths_permanent: INTEGER
+    max_boat_length_m: NUMERIC(5,2)
+    max_draft_m: NUMERIC(4,2)
+    has_fuel_station: BOOLEAN
+    has_electricity: BOOLEAN
+    has_water: BOOLEAN
+    has_wifi: BOOLEAN
+    has_repair_service: BOOLEAN
+    vhf_channel: VARCHAR(10)
+    operating_season: TEXT
+    not_null(status): VARCHAR(20)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "vessel" as vessel {
+    primary_key(vessel_id): UUID
+    --
+    foreign_key(home_marina_id): UUID
+    registration_number: VARCHAR(50)
+    vessel_name: TEXT
+    vessel_type: VARCHAR(20)
+    length_m: NUMERIC(5,2)
+    width_m: NUMERIC(4,2)
+    draft_m: NUMERIC(4,2)
+    owner_type: VARCHAR(20)
+    registration_country: VARCHAR(2)
+    year_built: INTEGER
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "vessel_position" as vessel_position {
+    primary_key(position_id): UUID
+    --
+    foreign_key(not_null(vessel_id)): UUID
+    not_null(recorded_at): TIMESTAMPTZ
+    latitude: NUMERIC(9,6)
+    longitude: NUMERIC(9,6)
+    river_km: NUMERIC(7,2)
+    speed_knots: NUMERIC(4,1)
+    heading: INTEGER
+    status: VARCHAR(20)
+  }
+}
+
+' ============================================================================
+' CYCLING SCHEMA
+' ============================================================================
+package "cycling" #FFCCFF {
+  
+  entity "route" as route {
+    primary_key(route_id): UUID
+    --
+    foreign_key(not_null(kstss_code)): VARCHAR(7)
+    not_null(route_code): VARCHAR(20)
+    not_null(name): TEXT
+    name_en: TEXT
+    not_null(route_type): VARCHAR(20)
+    eurovelo_number: INTEGER
+    total_length_km: NUMERIC(8,2)
+    sava_basin_length_km: NUMERIC(8,2)
+    difficulty_level: VARCHAR(20)
+    surface_type_primary: VARCHAR(20)
+    surface_paved_pct: NUMERIC(5,2)
+    elevation_gain_m: INTEGER
+    elevation_loss_m: INTEGER
+    countries_crossed: VARCHAR(2)[]
+    gpx_file_url: TEXT
+    geometry: GEOMETRY(LINESTRING, 4326)
+    signage_status: VARCHAR(20)
+    not_null(status): VARCHAR(20)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "counter" as counter {
+    primary_key(counter_id): UUID
+    --
+    foreign_key(not_null(location_id)): UUID
+    foreign_key(route_id): UUID
+    not_null(name): TEXT
+    counter_type: VARCHAR(20)
+    manufacturer: TEXT
+    installation_date: DATE
+    not_null(status): VARCHAR(20)
+    created_at: TIMESTAMPTZ
+    updated_at: TIMESTAMPTZ
+  }
+  
+  entity "counter_reading" as counter_reading {
+    primary_key(reading_id): UUID
+    --
+    foreign_key(not_null(counter_id)): UUID
+    not_null(reading_time): TIMESTAMPTZ
+    cyclists_total: INTEGER
+    cyclists_north: INTEGER
+    cyclists_south: INTEGER
+    temperature_c: NUMERIC(4,1)
+    data_quality: VARCHAR(20)
+  }
+}
+
+' ============================================================================
+' AUDIT SCHEMA
+' ============================================================================
+package "audit" #DDDDDD {
+  
+  entity "change_log" as change_log {
+    primary_key(change_id): BIGSERIAL
+    --
+    not_null(changed_at): TIMESTAMPTZ
+    not_null(schema_name): TEXT
+    not_null(table_name): TEXT
+    not_null(operation): CHAR(1)
+    record_id: UUID
+    old_data: JSONB
+    new_data: JSONB
+    changed_by: TEXT
+    client_ip: INET
+  }
+}
+
+' ============================================================================
+' RELATIONSHIPS
+' ============================================================================
+
+' Reference relationships
+sbtcs_category }o--|| sbtcs_domain
+sbtcs_subcategory }o--|| sbtcs_category
+sbtcs_class }o--|| sbtcs_subcategory
+sbtcs_class }o--|| sbtcs_domain
+
+' Core relationships
+admin_unit }o--|| country
+admin_unit }o--o| admin_unit : "parent_unit"
+location }o--o| admin_unit
+
+' Tourism relationships
+accommodation }o--|| location
+accommodation }o--|| sbtcs_class : "kstss_code"
+accommodation_stats }o--|| accommodation
+attraction }o--|| location
+attraction }o--|| sbtcs_class : "kstss_code"
+event }o--|| location
+
+' Nautical relationships
+marina }o--|| location
+marina }o--|| sbtcs_class : "kstss_code"
+vessel }o--o| marina : "home_marina"
+vessel_position }o--|| vessel
+
+' Cycling relationships
+route }o--|| sbtcs_class : "kstss_code"
+counter }o--|| location
+counter }o--o| route
+counter_reading }o--|| counter
+
+note top of sbtcs_domain
+  **SBTCS Classification System**
+  Sava Basin Tourism Classification Standard
+  - Domain: A-E (Accommodation, Attractions, etc.)
+  - Hierarchical structure
+end note
+
+note top of country
+  **Core Geographic Data**
+  - Countries along Sava River
+  - SI, HR, BA, RS
+end note
+
+note top of accommodation
+  **Tourism Facilities**
+  - Hotels, hostels, camps
+  - Classified by SBTCS codes
+  - Monthly statistics tracking
+end note
+
+note top of marina
+  **Nautical Infrastructure**
+  - Marinas along Sava River
+  - Berth capacity and services
+end note
+
+note top of route
+  **Cycling Infrastructure**
+  - EuroVelo routes
+  - Regional & local trails
+end note
+
+@enduml
